@@ -1,0 +1,62 @@
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      # Public commit count: the built-in token is enough.
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          core_version: "2.3.1"
+          options: username=${{ github.repository_owner }}&include_all_commits=true&hide=stars,prs,issues,contribs&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          core_version: "2.3.1"
+          options: username=${{ github.repository_owner }}&include_all_commits=true&hide=stars,prs,issues,contribs&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      # STATS_TOKEN is an optional read-only token that adds your private repositories.
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          core_version: "2.3.1"
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&size_weight=0.5&count_weight=0.5&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          core_version: "2.3.1"
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&size_weight=0.5&count_weight=0.5&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README cards"
+          git push
