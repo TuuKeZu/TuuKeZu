@@ -92,7 +92,7 @@ Job-shadowing bookings between teachers, built for the City of Espoo
 
 ### GitHub stats
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg"><img src="./profile/stats-light.svg" alt="Total commits" align="top"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg"><img src="./profile/stats-light.svg" alt="Total contributions" align="top"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg"><img src="./profile/top-langs-light.svg" alt="Most used languages" align="top"></picture>
 
 ### Technical skills

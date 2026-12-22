@@ -19,7 +19,7 @@ jobs:
         with:
           card: stats
           core_version: "2.3.1"
-          options: username=${{ github.repository_owner }}&include_all_commits=true&hide=stars,prs,issues,contribs&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&show=contributions&hide=stars,commits,prs,issues,contribs&number_format=long&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
           path: profile/stats-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
@@ -28,7 +28,7 @@ jobs:
         with:
           card: stats
           core_version: "2.3.1"
-          options: username=${{ github.repository_owner }}&include_all_commits=true&hide=stars,prs,issues,contribs&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&show=contributions&hide=stars,commits,prs,issues,contribs&number_format=long&hide_rank=true&show_icons=true&custom_title=GitHub%20activity&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
           path: profile/stats-light.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
@@ -38,7 +38,7 @@ jobs:
         with:
           card: top-langs
           core_version: "2.3.1"
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&size_weight=0.5&count_weight=0.5&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&exclude_repo=LastRun0.17&size_weight=0.5&count_weight=0.5&title_color=4493f8&icon_color=4493f8&text_color=f0f6fc&bg_color=00000000&hide_border=true&disable_animations=true
           path: profile/top-langs-dark.svg
           token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
@@ -47,7 +47,7 @@ jobs:
         with:
           card: top-langs
           core_version: "2.3.1"
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&size_weight=0.5&count_weight=0.5&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=5&hide=html,css&exclude_repo=LastRun0.17&size_weight=0.5&count_weight=0.5&title_color=0969da&icon_color=0969da&text_color=1f2328&bg_color=00000000&hide_border=true&disable_animations=true
           path: profile/top-langs-light.svg
           token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: "true"
